@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shalook | Video Editor &amp; Filmmaker</title>
+  <meta name="description" content="Shalook, video editor & filmmaker in Kerala. Brand ads, event highlights, wedding films and short films." />
+  <meta name="theme-color" content="#0b0a09" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shalook | Video Editor &amp; Filmmaker" />
+  <meta property="og:description" content="Shalook, video editor & filmmaker in Kerala. Brand ads, event highlights, wedding films and short films." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&family=Cormorant+Garamond:ital,wght@1,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Preloader: his roles flip past, a bar fills, the screen lifts -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__words"><div class="loader__stack" data-loader-words></div></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <!-- Nav pill -->
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="nav__mark" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg></a>
+    <a href="#top" class="nav__home" aria-current="page">Home</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="work.html">Projects</a>
+    <a href="bts.html" data-full="Behind the Scenes">BTS</a>
+    <a href="#services">Services</a>
+    <a href="#contact" class="nav__cta">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="silk silk--1"></div>
+        <div class="silk silk--2"></div>
+        <div class="silk silk--3"></div>
+      </div>
+
+      <h2 class="hero__ghost" aria-hidden="true" data-name></h2>
+
+      <!-- reveal = wrapper slides right while the svg slides back left (pure GPU transforms, no repaint);
+           a stroke-dash "draw" here recomputed the whole curve every frame and made the hero stutter -->
+      <div class="hero__ribbon-wrap" aria-hidden="true">
+      <!-- glow: a fat copy of the stroke, blurred by the GPU (CSS filter on its own layer, never re-painted) -->
+      <svg class="hero__ribbon hero__ribbon--glow" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 470 C 220 600, 420 560, 640 420 S 1040 160, 1250 250 S 1480 380, 1500 360"
+              fill="none" stroke="url(#rib)" stroke-width="30" stroke-linecap="round" />
+      </svg>
+      <svg class="hero__ribbon" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="rib" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--accent)" stop-opacity=".2" />
+            <stop offset=".35" stop-color="var(--accent)" />
+            <stop offset=".7" stop-color="var(--accent-2)" />
+            <stop offset="1" stop-color="var(--accent)" stop-opacity=".4" />
+          </linearGradient>
+        </defs>
+        <!-- glow = wide, faint copies of the same stroke (an SVG blur filter here was re-blurred every frame
+             over the moving light and caused the hero to stutter) -->
+        <path class="ribbon-path" fill="none" stroke="url(#rib)" stroke-linecap="round" stroke-width="16"
+              d="M-40 470 C 220 600, 420 560, 640 420 S 1040 160, 1250 250 S 1480 380, 1500 360" />
+      </svg>
+      </div>
+
+      <!-- 3 layers so the motions never fight: outer centres, .sink = scroll parallax, .rise = load-in -->
+      <div class="hero__portrait"><div class="hero__portrait-sink"><div class="hero__portrait-rise" data-portrait>
+        <!-- filled from content.js; placeholder silhouette if empty -->
+      </div></div></div>
+
+      <div class="hero__left">
+        <p class="hero__kicker"><i aria-hidden="true"></i><span data-kicker></span></p>
+        <h1 class="hero__title" data-headline></h1>
+        <p class="hero__sub" data-hero-sub></p>
+      </div>
+
+      <div class="hero__stats">
+        <p class="hero__stats-label mono">Results that speak</p>
+        <div class="stat-cards" data-hero-stats></div>
+      </div>
+
+      <div class="hero__ctas">
+        <a class="btn btn--shiny" data-booking><span>Book a call</span><i class="arrow">↗</i></a>
+        <a class="btn btn--ghost" href="#work"><span>View work</span><i class="arrow">↗</i></a>
+      </div>
+
+      <div class="hero__tools">
+        <p class="mono">Cut &amp; graded in</p>
+        <div class="tools" data-tools></div>
+      </div>
+    </section>
+
+    <!-- Client logos -->
+    <section class="logos" aria-label="Clients">
+      <div class="marquee"><div class="marquee__track" data-clients></div></div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="about">
+      <header class="sec-head">
+        <span class="sec-num mono">(01) About</span>
+        <span class="sec-tc mono">00:01:00:00</span>
+      </header>
+      <p class="about__intro reveal-words" data-about-intro></p>
+      <div class="about__grid">
+        <figure class="about__photo frame" data-about-photo></figure>
+        <div class="about__text">
+          <div class="about__how">
+            <span class="mono dim">(How I work)</span>
+            <p class="about__lead" data-about-lead></p>
+            <ol class="about__principles" data-about-principles></ol>
+          </div>
+          <p data-about-body></p>
+          <div class="counters" data-counters></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEHIND THE LENS: four hanging ID cards (js/lanyard.js, React Bits Lanyard) ================= -->
+    <section class="lanyards section" id="behind">
+      <header class="sec-head">
+        <span class="sec-num mono">(BTS) Behind the lens</span>
+        <span class="sec-tc mono">DRAG · CLICK TO FLIP</span>
+      </header>
+      <h2 class="sec-title">All access, <em>on set</em></h2>
+      <div class="lanyards__row" data-lanyards>
+        <div class="holo-mosaic-container" data-holo-mosaic aria-hidden="true"></div>
+        <div data-card data-front="assets/img/lanyard/camera-hand.webp" data-back="assets/img/lanyard/back.svg" data-strap="assets/img/lanyard/strap.svg" data-top="0.1" data-top-sm="0.06"></div>
+        <div data-card data-front="assets/img/lanyard/sitting-camera-bw.webp" data-back="assets/img/lanyard/back.svg" data-strap="assets/img/lanyard/strap.svg" data-top="0.26" data-top-sm="0.3"></div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services section" id="services">
+      <header class="sec-head">
+        <span class="sec-num mono">(02) Services</span>
+        <span class="sec-tc mono">00:02:00:00</span>
+      </header>
+      <h2 class="sec-title">What I <em>do</em></h2>
+      <ol class="svc-list" data-services></ol>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="work" id="work">
+      <div class="big-marquee" aria-hidden="true"><div class="big-marquee__track" data-showcase></div></div>
+
+      <div class="section">
+        <header class="sec-head">
+          <span class="sec-num mono">(03) Work</span>
+          <span class="sec-tc mono">01 / AD FILMS</span>
+        </header>
+        <h2 class="sec-title">Ad <em>films</em></h2>
+        <div class="reels" data-reels></div>
+      </div>
+
+      <div class="section">
+        <header class="sec-head">
+          <span class="sec-num mono">(03) Work</span>
+          <span class="sec-tc mono">02 / PROGRAMS</span>
+        </header>
+        <h2 class="sec-title">Programs <em>&amp; events</em></h2>
+        <div class="reels" data-programs></div>
+      </div>
+
+      <div class="section">
+        <header class="sec-head">
+          <span class="sec-num mono">(03) Work</span>
+          <span class="sec-tc mono">03 / PRESENTATION ADS</span>
+        </header>
+        <h2 class="sec-title">Presentation <em>ads</em></h2>
+        <div class="reels" data-presentation></div>
+      </div>
+
+      <div class="section">
+        <header class="sec-head">
+          <span class="sec-num mono">(03) Work</span>
+          <span class="sec-tc mono">04 / WEDDINGS</span>
+        </header>
+        <h2 class="sec-title">Wedding <em>films</em></h2>
+        <div class="films" data-films></div>
+        <div class="more-row"><a class="btn btn--ghost btn--lg btn--fill" href="work.html"><span>Open the full archive</span><i class="arrow">↗</i></a></div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <!-- ================= STILLS: drifting photo wall (js/drift-wall.js, React Bits DriftWall) ================= -->
+    <section class="stills section" id="stills">
+      <header class="sec-head">
+        <span class="sec-num mono">(Stills) Photography</span>
+        <span class="sec-tc mono">HOVER A FRAME</span>
+      </header>
+      <h2 class="sec-title">Frames, <em>held still</em></h2>
+      <div class="drift-wall" data-drift-wall></div>
+    </section>
+
+    <section class="wedphotos section" id="wedding-photos">
+      <header class="sec-head">
+        <span class="sec-num mono">(Stills) Weddings</span>
+        <span class="sec-tc mono">CLICK TO OPEN · DRAG TO REARRANGE</span>
+      </header>
+      <h2 class="sec-title">Wedding <em>frames</em></h2>
+      <div class="wedphotos__clip" data-wed-clip>
+        <div class="wedphotos__grid" data-masonry="weddingPhotos" data-column-width="240" data-gap="12" data-radius="12"></div>
+      </div>
+      <div class="wedphotos__more"><button type="button" class="wedphotos__btn mono" data-wed-more>Show all photos</button></div>
+    </section>
+
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="reviews section">
+      <header class="sec-head">
+        <span class="sec-num mono">(06) Clients say</span>
+        <span class="sec-tc mono">00:06:00:00</span>
+      </header>
+      <div class="quotes" data-testimonials></div>
+    </section>
+
+    <!-- ================= WHY WORK WITH ME (accordion, js/content.js `why`) ================= -->
+    <section class="faq section">
+      <header class="sec-head">
+        <span class="sec-num mono">(05) Why me</span>
+        <span class="sec-tc mono">00:05:00:00</span>
+      </header>
+      <div class="faq__grid">
+        <h2 class="sec-title">Why work <em style="white-space: nowrap">with me</em></h2>
+        <div class="faq__list" data-faq></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CONTACT + FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="flux" data-flux aria-hidden="true"></div>
+    <div class="contact" data-contact></div>
+
+    <div class="footer__cols">
+      <div>
+        <p class="mono dim">(00) Studio</p>
+        <p class="footer__blurb" data-footer-blurb></p>
+      </div>
+      <div>
+        <p class="mono dim">(01) Navigate</p>
+        <ul class="footer__links">
+          <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="work.html">Projects</a></li><li><a href="bts.html">BTS</a></li>
+          <li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mono dim">(02) Elsewhere</p>
+        <ul class="footer__links" data-socials></ul>
+      </div>
+      <div>
+        <p class="mono dim">(03) Based in</p>
+        <p class="footer__loc" data-location></p>
+        <p class="mono dim" data-phone></p>
+      </div>
+    </div>
+
+    <!-- what he does, drifting past above the wordmark (filled from content.js services) -->
+    <div class="footer__strip" aria-hidden="true"><div class="footer__strip-track" data-footer-strip></div></div>
+
+    <!-- Giant brand wordmark: letters rise from below a mask -->
+    <h2 class="wordmark" data-wordmark aria-label=""></h2>
+
+    <div class="footer__base mono">
+      <span>© <span data-year></span> <span data-brand></span></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Video lightbox -->
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox__close" data-lightbox-close aria-label="Close">×</button>
+    <div class="lightbox__stage" data-lightbox-stage></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/silk.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/masonry.js"></script>
+  <script src="js/profile-card.js"></script>
+  <script>
+    // three.js + the hanging cards: set up in quiet time ~4.4 s after load — after the loader and the header
+    // bar's intro (setting it up at 2.5 s made the bar stutter) and while the visitor is still reading the hero,
+    // so the one-off cost (three.js parse, shader compile, texture upload) never lands mid-animation or
+    // mid-scroll. Scrolling close to "Behind the lens" earlier than that starts it at once.
+    (() => {
+      const row = document.querySelector("[data-lanyards]"); if (!row) return;
+      let started = false;
+      const go = () => { if (started) return; started = true; io.disconnect(); (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => import("./js/lanyard.js"), { timeout: 700 }); };
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "150% 0px" });
+      io.observe(row);
+      const early = () => setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(go, { timeout: 2000 }), 4400);
+      document.readyState === "complete" ? early() : addEventListener("load", early, { once: true });
+    })();
+  </script>
+  <script src="js/electric-wordmark.js"></script>
+  <script src="js/flux-lines.js"></script>
+  <script src="js/drift-wall.js"></script>
+  <script src="js/holo-mosaic.js"></script>
+</body>
+</html>

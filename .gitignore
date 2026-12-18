@@ -1,0 +1,6 @@
+# secrets and local tooling: never in the repo
+.vercel
+.env*
+.claude
+# internal client checklist (not part of the site)
+CLIENT-BRIEF.md

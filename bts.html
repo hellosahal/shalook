@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BTS | Shalook</title>
+  <meta name="description" content="Behind the scenes: clips from Shalook’s shoots and sets." />
+  <meta name="theme-color" content="#0b0a09" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shalook | Video Editor &amp; Filmmaker" />
+  <meta property="og:description" content="Behind the scenes: clips from Shalook’s shoots and sets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&family=Cormorant+Garamond:ital,wght@1,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-archive page-bts">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__words"><div class="loader__stack" data-loader-words></div></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="nav__mark" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg></a>
+    <a href="index.html" class="nav__home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Work</a>
+    <a href="work.html">Projects</a>
+    <a href="bts.html" data-full="Behind the Scenes" aria-current="page">BTS</a>
+    <a href="index.html#services">Services</a>
+    <a href="#contact" class="nav__cta">Contact</a>
+  </nav>
+
+  <main id="top">
+    <header class="bts-head">
+      <h1 class="bts-title">
+        <span class="bts-title__a" data-glitch="slices" data-glitch-speed="0.8" data-glitch-intensity="0.32" data-glitch-offset="9" data-glitch-skew="6" data-glitch-flicker="true" data-glitch-burst="0.7" data-glitch-colors="#ff5b22,#5ee7ff" data-glitch-hover-burst data-glitch-intro>Behind the</span>
+        <span class="bts-title__tag mono">002<br />[ON SET]</span>
+        <span class="bts-title__b" data-glitch="slices" data-glitch-speed="0.8" data-glitch-intensity="0.32" data-glitch-offset="9" data-glitch-skew="6" data-glitch-flicker="true" data-glitch-burst="0.7" data-glitch-colors="#ff5b22,#5ee7ff" data-glitch-hover-burst data-glitch-intro>Scenes</span>
+        <span class="bts-title__cover" data-bts-cover aria-hidden="true"></span>
+      </h1>
+    </header>
+
+    <section class="bts-wall" aria-label="Behind-the-scenes clips">
+      <div class="bts-wall__grid" data-bts-wall></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="flux" data-flux aria-hidden="true"></div>
+    <div class="contact" data-contact></div>
+    <div class="footer__cols">
+      <div><p class="mono dim">(00) Studio</p><p class="footer__blurb" data-footer-blurb></p></div>
+      <div><p class="mono dim">(01) Navigate</p>
+        <ul class="footer__links"><li><a href="index.html">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="work.html">Projects</a></li><li><a href="bts.html">BTS</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><p class="mono dim">(02) Elsewhere</p><ul class="footer__links" data-socials></ul></div>
+      <div><p class="mono dim">(03) Based in</p><p class="footer__loc" data-location></p><p class="mono dim" data-phone></p></div>
+    </div>
+    <div class="footer__strip" aria-hidden="true"><div class="footer__strip-track" data-footer-strip></div></div>
+    <h2 class="wordmark" data-wordmark aria-label=""></h2>
+    <div class="footer__base mono"><span>© <span data-year></span> <span data-brand></span></span><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox__close" data-lightbox-close aria-label="Close">×</button>
+    <div class="lightbox__stage" data-lightbox-stage></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/glitch-text.js"></script>
+  <script src="js/bts.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/electric-wordmark.js"></script>
+  <script src="js/flux-lines.js"></script>
+</body>
+</html>
